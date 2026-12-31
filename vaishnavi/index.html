@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Exploration</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #05051a;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            background: #11113b;
+            padding: 20px;
+            font-size: 30px;
+            color: #00eaff;
+        }
+
+        nav {
+            background: #1a1a40;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+        }
+
+        .hero {
+            padding: 100px 20px;
+            background: linear-gradient(#101040, #05051a);
+        }
+
+        .hero h1 {
+            font-size: 50px;
+        }
+
+        button {
+            background: #00eaff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .planets {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .card {
+            background: #17173b;
+            padding: 20px;
+            width: 200px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.1);
+            background: #29295c;
+        }
+
+        .planet {
+            font-size: 60px;
+        }
+
+        footer {
+            background: #11113b;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>🚀 Space Explorer</header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#planets">Planets</a>
+        <a href="#facts">Space Facts</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Explore the Universe</h1>
+        <p>Discover planets, stars and galaxies.</p>
+        <button onclick="explore()">Start Exploring</button>
+    </section>
+
+    <h1 id="planets">Explore Planets</h1>
+
+    <div class="planets">
+
+        <div class="card">
+            <div class="planet">🌍</div>
+            <h2>Earth</h2>
+            <p>The planet where we live.</p>
+        </div>
+
+        <div class="card">
+            <div class="planet">🔴</div>
+            <h2>Mars</h2>
+            <p>Known as the Red Planet.</p>
+        </div>
+
+        <div class="card">
+            <div class="planet">🪐</div>
+            <h2>Saturn</h2>
+            <p>Famous for its beautiful rings.</p>
+        </div>
+
+        <div class="card">
+            <div class="planet">🌑</div>
+            <h2>Mercury</h2>
+            <p>The closest planet to the Sun.</p>
+        </div>
+
+    </div>
+
+    <section id="facts">
+        <h1>Interesting Space Facts</h1>
+        <p id="fact">Click the button to discover a space fact.</p>
+        <button onclick="showFact()">Show Space Fact</button>
+    </section>
+
+    <footer>
+        <p>© 2026 Space Explorer</p>
+    </footer>
+
+    <script>
+        function explore() {
+            document.getElementById("planets")
+                .scrollIntoView({ behavior: "smooth" });
+        }
+
+        function showFact() {
+            let facts = [
+                "The Sun is a star.",
+                "Jupiter is the largest planet.",
+                "Venus is the hottest planet.",
+                "Light takes about 8 minutes to reach Earth from the Sun.",
+                "Saturn has thousands of rings.",
+                "The Moon is Earth's natural satellite."
+            ];
+
+            let random = Math.floor(Math.random() * facts.length);
+
+            document.getElementById("fact").innerHTML = facts[random];
+        }
+    </script>
+
+</body>
+</html>
